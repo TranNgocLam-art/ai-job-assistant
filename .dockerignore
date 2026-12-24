@@ -1,0 +1,6 @@
+.git
+.env
+*.db
+**/node_modules
+**/dist
+.venv
