@@ -131,11 +131,37 @@ def extract(file: UploadFile):
     else: text = to_text(ext, raw)
     return {"text": text[:20000]}
 
+
 @app.post("/api/analyze")
 def analyze(job: Job):
     limit(f"ai:{uid.get()}", 20, 60)
-    d = ask_json(f"Phân tích tin tuyển dụng, khóa: {FIELDS}. Giá trị là chuỗi tiếng Việt. Không có thông tin thì ghi 'Không đề cập', không suy đoán.", f"<data>{job.text}</data>")
-    return {k: d.get(k) or "Không đề cập" for k in FIELDS}
+
+    prompt = """
+    Phân tích tin tuyển dụng và trả về JSON với đúng 13 khóa sau:
+    company: Tên công ty
+    position: Vị trí tuyển dụng
+    location: Địa điểm làm việc
+    salary: Mức lương
+    experience: Yêu cầu kinh nghiệm
+    english: Yêu cầu tiếng Anh
+    degree: Bằng cấp
+    skills: Kỹ năng
+    hours: Thời gian làm việc
+    benefits: Quyền lợi
+    deadline: Hạn nộp hồ sơ
+    intern: Có tuyển thực tập sinh không
+    student_fit: Mức độ phù hợp với sinh viên
+
+    Tất cả giá trị phải là chuỗi tiếng Việt.
+    Không có thông tin thì ghi 'Không đề cập'.
+    Không suy đoán.
+    Chỉ trả về JSON hợp lệ.
+    """
+
+    d = ask_json(prompt, f"<data>{job.text}</data>")
+
+    return {k: str(d.get(k) or "Không đề cập") for k in FIELDS}
+
 
 def need_cv():
     with Session() as s: cv = cv_of(s)
