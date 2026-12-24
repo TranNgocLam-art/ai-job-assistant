@@ -31,10 +31,13 @@ async def harden(req, call_next):
     res.headers.update({"X-Content-Type-Options": "nosniff", "X-Frame-Options": "DENY", "Referrer-Policy": "no-referrer", "Cache-Control": "no-store"})
     return res
 
-app.add_middleware(TrustedHostMiddleware, allowed_hosts=os.getenv("ALLOWED_HOSTS", "localhost,127.0.0.1,testserver").split(","))
-STATUSES = ["Đã lưu","Chuẩn bị ứng tuyển","Đã ứng tuyển","Đang chờ phản hồi","Được mời phỏng vấn","Đã phỏng vấn","Trúng tuyển","Bị từ chối"]
-FIELDS = ["company","position","location","salary","experience","english","degree","skills","hours","benefits","deadline","intern","student_fit"]
-
+app.add_middleware(
+    TrustedHostMiddleware,
+    allowed_hosts=os.getenv(
+        "ALLOWED_HOSTS",
+        "localhost,127.0.0.1,testserver,ai-job-assistant-4qet.onrender.com,ai-job-ass.netlify.app"
+    ).split(",")
+)
 @app.exception_handler(AIError)
 def ai_error(_, e): return JSONResponse({"detail": str(e)}, 503)
 
