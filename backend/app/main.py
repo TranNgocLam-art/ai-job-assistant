@@ -78,18 +78,23 @@ def wipe():
     return {"ok": True}
 
 IMAGES = {"png": "image/png", "jpg": "image/jpeg", "jpeg": "image/jpeg"}
+
 FIELDS = [
-    "Tên công ty",
-    "Vị trí tuyển dụng",
-    "Mô tả công việc",
-    "Yêu cầu ứng viên",
-    "Mức lương",
-    "Địa điểm làm việc",
-    "Kinh nghiệm",
-    "Kỹ năng",
-    "Quyền lợi",
-    "Hạn ứng tuyển"
+    "company",
+    "position",
+    "location",
+    "salary",
+    "experience",
+    "english",
+    "degree",
+    "skills",
+    "hours",
+    "benefits",
+    "deadline",
+    "intern",
+    "student_fit"
 ]
+
 
 def read_upload(file: UploadFile, allowed):
     ext = (file.filename or "").lower().rsplit(".", 1)[-1]
